@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sbml xmlns="http://www.sbml.org/sbml/level2/version4" level="2" version="4">
+  <model id="modele_ABC" name="Chaine A -> B -> C (TP2)">
+    <listOfCompartments>
+      <compartment id="cell" name="cellule" size="1"/>
+    </listOfCompartments>
+    <listOfSpecies>
+      <species id="A" name="A" compartment="cell" initialConcentration="10"/>
+      <species id="B" name="B" compartment="cell" initialConcentration="0"/>
+      <species id="C" name="C" compartment="cell" initialConcentration="0"/>
+    </listOfSpecies>
+    <listOfParameters>
+      <parameter id="k1" value="0.4" constant="true"/>
+      <parameter id="k2" value="0.2" constant="true"/>
+    </listOfParameters>
+    <listOfReactions>
+      <reaction id="R1" name="A -> B" reversible="false">
+        <listOfReactants><speciesReference species="A"/></listOfReactants>
+        <listOfProducts><speciesReference species="B"/></listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply><times/><ci>cell</ci><ci>k1</ci><ci>A</ci></apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="R2" name="B -> C" reversible="false">
+        <listOfReactants><speciesReference species="B"/></listOfReactants>
+        <listOfProducts><speciesReference species="C"/></listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply><times/><ci>cell</ci><ci>k2</ci><ci>B</ci></apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+    </listOfReactions>
+  </model>
+</sbml>
